@@ -1,0 +1,132 @@
+// ===== Menú hamburguesa =====
+function toggleMenu() {
+    const nav = document.querySelector('nav ul');
+    const boton = document.querySelector('.menu-toggle');
+    const abierto = nav.classList.toggle('menu-open');
+    if (boton) boton.setAttribute('aria-expanded', abierto);
+}
+
+document.querySelector('.menu-toggle')?.addEventListener('click', toggleMenu);
+
+// ===== Desplazamiento suave =====
+document.querySelectorAll('nav a[href^="#"]').forEach(enlace => {
+    enlace.addEventListener('click', function (e) {
+        e.preventDefault();
+        const destino = document.querySelector(this.getAttribute('href'));
+        if (destino) {
+            destino.scrollIntoView({ behavior: 'smooth' });
+            document.querySelector('nav ul').classList.remove('menu-open');
+        }
+    });
+});
+
+// ===== Filtro de proyectos =====
+function filterProjects(category) {
+    const proyectos = document.querySelectorAll('#proyectos article');
+    proyectos.forEach(proyecto => {
+        const coincide = category === 'todos' || proyecto.dataset.category === category;
+        proyecto.style.display = coincide ? '' : 'none';
+    });
+}
+
+const seccionProyectos = document.querySelector('#proyectos');
+if (seccionProyectos && !document.querySelector('.filtros')) {
+    const filtros = document.createElement('div');
+    filtros.className = 'filtros';
+    filtros.innerHTML = `
+        <button onclick="filterProjects('todos')">Todos</button>
+        <button onclick="filterProjects('web')">Web</button>
+        <button onclick="filterProjects('js')">JavaScript</button>
+    `;
+    seccionProyectos.insertBefore(filtros, seccionProyectos.querySelector('article'));
+}
+
+// ===== Caja de luz =====
+const lightbox = document.createElement('div');
+lightbox.id = 'lightbox';
+lightbox.style.cssText = `
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+`;
+lightbox.innerHTML = '<img id="lightbox-img" alt="" style="max-width: 90%; max-height: 90%; border-radius: 8px;">';
+document.body.appendChild(lightbox);
+
+document.querySelectorAll('#proyectos img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+        const lightboxImg = document.getElementById('lightbox-img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.style.display = 'flex';
+    });
+});
+
+lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        lightbox.style.display = 'none';
+    }
+});
+
+// ===== Validación del formulario =====
+const form = document.querySelector('#contacto form');
+
+if (form) {
+    const mensajeEstado = document.createElement('p');
+    mensajeEstado.id = 'form-status';
+    mensajeEstado.style.color = '#c0392b';
+    form.appendChild(mensajeEstado);
+
+    const campos = {
+        nombre: form.querySelector('#nombre'),
+        correo: form.querySelector('#correo'),
+        mensaje: form.querySelector('#mensaje')
+    };
+
+    function validarCampo(campo) {
+        const valor = campo.value.trim();
+        if (valor === '') return 'Este campo es obligatorio.';
+        if (campo.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
+            return 'Ingresa un correo electrónico válido.';
+        }
+        return '';
+    }
+
+    Object.values(campos).forEach(campo => {
+        campo.addEventListener('input', () => {
+            const error = validarCampo(campo);
+            campo.style.borderColor = error ? '#c0392b' : '#2e8b57';
+            mensajeEstado.textContent = error;
+        });
+    });
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let hayError = false;
+
+        Object.values(campos).forEach(campo => {
+            const error = validarCampo(campo);
+            if (error) {
+                hayError = true;
+                campo.style.borderColor = '#c0392b';
+                mensajeEstado.textContent = error;
+            }
+        });
+
+        if (!hayError) {
+            mensajeEstado.style.color = '#2e8b57';
+            mensajeEstado.textContent = '¡Mensaje enviado correctamente!';
+            form.reset();
+            Object.values(campos).forEach(campo => campo.style.borderColor = '#b8c4d0');
+        }
+    });
+}

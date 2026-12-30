@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Domenica Orozco, desarrollo front-end: proyectos, habilidades y contacto.">
+    <title>Domenica Orozco — Portafolio Front-End</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Domenica Orozco</h1>
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <nav role="navigation" aria-label="Navegación principal">
+            <ul>
+                <li><a href="#acerca">Acerca de mí</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="acerca" aria-labelledby="acerca-titulo">
+            <h2 id="acerca-titulo">Acerca de mí</h2>
+            <p>Soy Domenica Orozco, estudiante de Ingeniería en Sistemas Informáticos y en formación como desarrolladora front-end. Me interesa crear sitios web accesibles, claros y funcionales, y seguir aprendiendo nuevas herramientas cada día.</p>
+        </section>
+
+        <section id="proyectos" aria-labelledby="proyectos-titulo">
+            <h2 id="proyectos-titulo">Proyectos</h2>
+
+            <article data-category="web">
+                <figure>
+                    <img src="proyecto1.jpg" alt="Captura de pantalla de una página de portafolio personal con menú de navegación y sección de presentación">
+                    <figcaption>Portafolio personal</figcaption>
+                </figure>
+                <h3>Portafolio personal</h3>
+                <p>Sitio web responsivo con HTML semántico y CSS, diseñado para presentar proyectos y habilidades.</p>
+            </article>
+
+            <article data-category="js">
+                <figure>
+                    <img src="proyecto2.jpg" alt="Captura de pantalla de una lista de tareas con botones para añadir y eliminar elementos">
+                    <figcaption>Lista de tareas</figcaption>
+                </figure>
+                <h3>Lista de tareas</h3>
+                <p>Aplicación en JavaScript que permite añadir, marcar y eliminar tareas usando manipulación del DOM.</p>
+            </article>
+        </section>
+
+        <section id="habilidades" aria-labelledby="habilidades-titulo">
+            <h2 id="habilidades-titulo">Habilidades</h2>
+            <ul>
+                <li>HTML5 semántico</li>
+                <li>CSS3: Flexbox y Grid</li>
+                <li>Diseño web responsivo</li>
+                <li>JavaScript: DOM y programación asíncrona</li>
+                <li>Control de versiones con Git y GitHub</li>
+                <li>Accesibilidad web (WCAG)</li>
+            </ul>
+        </section>
+
+        <section id="contacto" aria-labelledby="contacto-titulo">
+            <h2 id="contacto-titulo">Contacto</h2>
+            <form action="#" method="post" novalidate>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" required>
+
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Domenica Orozco. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

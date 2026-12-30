@@ -1,0 +1,284 @@
+/* ===== Estilos básicos ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background-color: #f5f7fa;
+}
+
+/* ===== Cabecera y navegación ===== */
+header {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: #2f5a8f;
+    outline: 2px solid #ffd166;
+    outline-offset: 2px;
+}
+
+/* ===== Secciones ===== */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    font-size: 1.5rem;
+    color: #1f3a5f;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0e6ed;
+    padding-bottom: 8px;
+}
+
+/* ===== Acerca de mí ===== */
+#acerca p {
+    text-align: left;
+    font-size: 1rem;
+    max-width: 70ch;
+}
+
+/* ===== Proyectos (tarjetas) ===== */
+#proyectos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#proyectos h2 {
+    flex-basis: 100%;
+}
+
+#proyectos article {
+    flex: 1 1 280px;
+    background-color: #f9fbfd;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#proyectos article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+#proyectos figure {
+    margin-bottom: 10px;
+}
+
+#proyectos img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+}
+
+#proyectos figcaption {
+    font-size: 0.85rem;
+    color: #5a6b7d;
+    margin-top: 6px;
+}
+
+#proyectos h3 {
+    font-size: 1.15rem;
+    color: #1f3a5f;
+    margin-bottom: 6px;
+}
+
+/* ===== Habilidades con iconos ===== */
+#habilidades ul {
+    list-style: none;
+}
+
+#habilidades li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+}
+
+#habilidades li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #2e8b57;
+    font-weight: bold;
+}
+
+/* ===== Formulario de contacto ===== */
+#contacto form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+
+#contacto label {
+    font-weight: 600;
+    color: #1f3a5f;
+}
+
+#contacto input,
+#contacto textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b8c4d0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+#contacto input:focus,
+#contacto textarea:focus {
+    outline: 2px solid #2f5a8f;
+    outline-offset: 1px;
+    border-color: #2f5a8f;
+}
+
+#contacto button {
+    align-self: flex-start;
+    background-color: #1f3a5f;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#contacto button:hover,
+#contacto button:focus {
+    background-color: #2f5a8f;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+}
+
+/* ===== Botón hamburguesa ===== */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 1.4rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px auto 0;
+}
+
+/* ===== Filtros de proyectos ===== */
+.filtros {
+    flex-basis: 100%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.filtros button {
+    background-color: #e0e6ed;
+    color: #1f3a5f;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.filtros button:hover,
+.filtros button:focus {
+    background-color: #1f3a5f;
+    color: #ffffff;
+}
+
+/* ===== Diseño adaptativo ===== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    nav ul.menu-open {
+        display: flex;
+    }
+
+    #proyectos {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+}
+
+/* ===== Compatibilidad entre navegadores ===== */
+#proyectos article {
+    -webkit-transition: -webkit-transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
